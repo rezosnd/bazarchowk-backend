@@ -1,0 +1,183 @@
+import { BillingService } from './billing.service';
+export declare class BillingController {
+    private readonly billingService;
+    constructor(billingService: BillingService);
+    generateOrderInvoice(orderId: string): Promise<{
+        id: string;
+        userId: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        type: import("@prisma/client").$Enums.InvoiceType;
+        status: import("@prisma/client").$Enums.InvoiceStatus;
+        shopId: string | null;
+        referenceId: string | null;
+        orderId: string | null;
+        subtotal: number;
+        invoiceNumber: string;
+        billingName: string;
+        billingAddress: string;
+        billingPhone: string | null;
+        billingGst: string | null;
+        supplierName: string;
+        supplierAddress: string;
+        supplierGst: string | null;
+        totalDiscount: number;
+        totalTax: number;
+        grandTotal: number;
+        pdfUrl: string | null;
+        issuedAt: Date;
+        dueDate: Date | null;
+    }>;
+    generateSettlementInvoice(shopId: string, amount: number): Promise<{
+        id: string;
+        userId: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        type: import("@prisma/client").$Enums.InvoiceType;
+        status: import("@prisma/client").$Enums.InvoiceStatus;
+        shopId: string | null;
+        referenceId: string | null;
+        orderId: string | null;
+        subtotal: number;
+        invoiceNumber: string;
+        billingName: string;
+        billingAddress: string;
+        billingPhone: string | null;
+        billingGst: string | null;
+        supplierName: string;
+        supplierAddress: string;
+        supplierGst: string | null;
+        totalDiscount: number;
+        totalTax: number;
+        grandTotal: number;
+        pdfUrl: string | null;
+        issuedAt: Date;
+        dueDate: Date | null;
+    }>;
+    generateRefundCreditNote(invoiceId: string, amount: number, reason: string): Promise<{
+        id: string;
+        createdAt: Date;
+        reason: string;
+        amount: number;
+        invoiceId: string;
+        creditNoteNum: string;
+    }>;
+    getAllInvoices(): Promise<({
+        items: {
+            id: string;
+            name: string;
+            description: string | null;
+            quantity: number;
+            unitPrice: number;
+            totalPrice: number;
+            invoiceId: string;
+        }[];
+        payments: {
+            id: string;
+            paymentMethod: string;
+            amount: number;
+            invoiceId: string;
+            paymentDate: Date;
+            transactionId: string | null;
+        }[];
+        taxes: {
+            id: string;
+            taxAmount: number;
+            taxName: string;
+            taxRate: number;
+            invoiceId: string;
+        }[];
+        creditNotes: {
+            id: string;
+            createdAt: Date;
+            reason: string;
+            amount: number;
+            invoiceId: string;
+            creditNoteNum: string;
+        }[];
+    } & {
+        id: string;
+        userId: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        type: import("@prisma/client").$Enums.InvoiceType;
+        status: import("@prisma/client").$Enums.InvoiceStatus;
+        shopId: string | null;
+        referenceId: string | null;
+        orderId: string | null;
+        subtotal: number;
+        invoiceNumber: string;
+        billingName: string;
+        billingAddress: string;
+        billingPhone: string | null;
+        billingGst: string | null;
+        supplierName: string;
+        supplierAddress: string;
+        supplierGst: string | null;
+        totalDiscount: number;
+        totalTax: number;
+        grandTotal: number;
+        pdfUrl: string | null;
+        issuedAt: Date;
+        dueDate: Date | null;
+    })[]>;
+    getInvoice(id: string): Promise<{
+        items: {
+            id: string;
+            name: string;
+            description: string | null;
+            quantity: number;
+            unitPrice: number;
+            totalPrice: number;
+            invoiceId: string;
+        }[];
+        payments: {
+            id: string;
+            paymentMethod: string;
+            amount: number;
+            invoiceId: string;
+            paymentDate: Date;
+            transactionId: string | null;
+        }[];
+        taxes: {
+            id: string;
+            taxAmount: number;
+            taxName: string;
+            taxRate: number;
+            invoiceId: string;
+        }[];
+        creditNotes: {
+            id: string;
+            createdAt: Date;
+            reason: string;
+            amount: number;
+            invoiceId: string;
+            creditNoteNum: string;
+        }[];
+    } & {
+        id: string;
+        userId: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+        type: import("@prisma/client").$Enums.InvoiceType;
+        status: import("@prisma/client").$Enums.InvoiceStatus;
+        shopId: string | null;
+        referenceId: string | null;
+        orderId: string | null;
+        subtotal: number;
+        invoiceNumber: string;
+        billingName: string;
+        billingAddress: string;
+        billingPhone: string | null;
+        billingGst: string | null;
+        supplierName: string;
+        supplierAddress: string;
+        supplierGst: string | null;
+        totalDiscount: number;
+        totalTax: number;
+        grandTotal: number;
+        pdfUrl: string | null;
+        issuedAt: Date;
+        dueDate: Date | null;
+    }>;
+}
